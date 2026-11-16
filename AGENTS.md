@@ -8,6 +8,8 @@
 ## 2. Governança de Ambientes, Docker e Bancos de Dados
 - **Protocolo de Segurança para Migrations:** Antes de aplicar qualquer migration em bancos Docker persistentes: (1) Execute um `pg_dump` completo registrando SHA-256 e tamanho; (2) Valide o schema atual; (3) Aborte em caso de divergência. Nunca aplique migrações sem preflight e backup.
 - **Gestão de Volumes e Containers:** Proibido o reuso de volumes de teste existentes (`dashboard_postgres_teste_data`) para validações temporárias. Validações isoladas devem usar exclusivamente armazenamento `tmpfs`. Nunca inicie containers que compartilhem o volume ativo sem isolamento.
+- **Portas e Containers Canônicos:** Validações Docker devem usar sempre as portas e serviços originais/canônicos definidos nos compose do projeto. É proibido criar containers paralelos, stacks duplicadas ou alterar portas para validações ad-hoc (exceto perfis/overrides oficiais já previstos no projeto).
+- **Sincronização com Docker:** Toda atualização de código, configuração, dependência, migration, Dockerfile ou compose deve ser refletida no ambiente Docker correspondente (rebuild/recreate/restart conforme necessário), mantendo runtime e repositório alinhados.
 - **Proteção de Ambientes Concorrentes (Testes):** Ao rodar suítes de teste (Maven), sempre utilize a guarda de proteção em variáveis de ambiente (ex.: `if (Test-Path Env:TEST_DATABASE_URL) { throw 'BLOQUEADO' }`) para evitar apontamentos acidentais para staging/produção.
 - **Build via Docker:** O build de imagens (`docker compose build`) deve ser o único meio de compilação. Nunca execute Maven/build diretamente no host Windows se o ambiente Docker já provê um build containerizado.
 
@@ -20,6 +22,7 @@
 
 ## 4. Arquitetura e Organização do Backend (Java / Spring Boot)
 - **Organização por Domínio:** Estrutura modularizada por domínio (ex: `projeto/controller`, `projeto/service`, `projeto/repository`, `projeto/model`, `projeto/dto`).
+- **Paridade com Docker/IDE:** A pasta `backend/` no repositório deve espelhar fielmente o código, estrutura e artefatos que entram no build/contexto Docker, sem divergências ocultas. Isso garante que a abertura no IntelliJ reflita exatamente o que é validado/executado em container e permita verificar padrões com segurança.
 - **Responsabilidade das Camadas e Isolamento de DTOs:**
   - **Controller:** Apenas recebimento HTTP, validação estrutural (`@Valid`), chamada ao Service e retorno do Response DTO. Sem regras de negócio ou transações.
   - **Service:** Concentra **toda** a regra de negócio, cálculos, validações relacionais e controle transacional (`@Transactional`).
