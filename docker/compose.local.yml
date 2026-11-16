@@ -1,0 +1,6 @@
+# Usar com compose.yml e compose.dev.yml. Java/Next executam no host.
+services:
+  backend:
+    profiles: [container]
+  frontend:
+    profiles: [container]

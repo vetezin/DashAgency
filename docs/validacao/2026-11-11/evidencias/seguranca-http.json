@@ -1,0 +1,6721 @@
+{
+  "run": "201009",
+  "timestamp": "2026-11-11T20:10:12.180109",
+  "summary": {
+    "PASS": 260,
+    "FAIL": 19
+  },
+  "accounts": {
+    "a": {
+      "username": "audit.seg.a.201009",
+      "email": "audit.seg.a.201009@example.invalid",
+      "password": "AuditSeg!2026Local#",
+      "company_id": 7,
+      "user_id": 7,
+      "subscription_id": 7,
+      "status": "pending",
+      "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura.",
+      "user": {
+        "id": 7,
+        "name": "Audit Seguranca A",
+        "username": "audit.seg.a.201009",
+        "email": "audit.seg.a.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 7,
+          "name": "Audit Seguranca A 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 7,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      }
+    },
+    "b": {
+      "username": "audit.seg.b.201009",
+      "email": "audit.seg.b.201009@example.invalid",
+      "password": "AuditSeg!2026Local#",
+      "company_id": 8,
+      "user_id": 8,
+      "subscription_id": 8,
+      "status": "pending",
+      "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura.",
+      "user": {
+        "id": 8,
+        "name": "Audit Seguranca B",
+        "username": "audit.seg.b.201009",
+        "email": "audit.seg.b.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 8,
+          "name": "Audit Seguranca B 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 8,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "a": {
+      "client": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg Cliente a",
+        "company_name": "Audit Seg Sintetica",
+        "document": "52998224725",
+        "email": "audit.seg.a.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.456660907Z",
+        "updated_at": "2026-11-11T23:10:10.456660907Z"
+      },
+      "revenue_category": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg revenue a",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.47686165Z",
+        "updated_at": "2026-11-11T23:10:10.47686165Z"
+      },
+      "expense_category": {
+        "id": 6,
+        "company_id": 7,
+        "name": "Audit Seg expense a",
+        "type": "expense",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.489533347Z",
+        "updated_at": "2026-11-11T23:10:10.489533347Z"
+      },
+      "project": {
+        "id": 2,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto a",
+        "expected_revenue": "100",
+        "expected_cost": "10",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.501888383Z",
+        "updated_at": "2026-11-11T23:10:10.501888383Z"
+      },
+      "revenues": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.51466444Z",
+        "updated_at": "2026-11-11T23:10:10.51466444Z"
+      },
+      "expenses": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588248Z",
+        "updated_at": "2026-11-11T23:10:10.540588248Z"
+      }
+    },
+    "b": {
+      "client": {
+        "id": 6,
+        "company_id": 8,
+        "name": "Audit Seg Cliente b",
+        "company_name": "Audit Seg Sintetica",
+        "document": "11144477735",
+        "email": "audit.seg.b.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.569915574Z",
+        "updated_at": "2026-11-11T23:10:10.569915574Z"
+      },
+      "revenue_category": {
+        "id": 7,
+        "company_id": 8,
+        "name": "Audit Seg revenue b",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.579303201Z",
+        "updated_at": "2026-11-11T23:10:10.579303201Z"
+      },
+      "expense_category": {
+        "id": 8,
+        "company_id": 8,
+        "name": "Audit Seg expense b",
+        "type": "expense",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.592590322Z",
+        "updated_at": "2026-11-11T23:10:10.592590322Z"
+      },
+      "project": {
+        "id": 3,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto b",
+        "expected_revenue": "100",
+        "expected_cost": "10",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.606415833Z",
+        "updated_at": "2026-11-11T23:10:10.606415833Z"
+      },
+      "revenues": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.619660033Z",
+        "updated_at": "2026-11-11T23:10:10.619660033Z"
+      },
+      "expenses": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633934897Z",
+        "updated_at": "2026-11-11T23:10:10.633934897Z"
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "SEG-001",
+      "case": "Cadastro ignora campos privilegiados a",
+      "method": "POST",
+      "path": "/api/auth/register-company",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "company_id": 7,
+        "user_id": 7,
+        "subscription_id": 7,
+        "status": "pending",
+        "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-002",
+      "case": "Perfil e empresa controlados pelo servidor a",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "name": "Audit Seguranca A",
+        "username": "audit.seg.a.201009",
+        "email": "audit.seg.a.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 7,
+          "name": "Audit Seguranca A 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 7,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-003",
+      "case": "Cadastro ignora campos privilegiados b",
+      "method": "POST",
+      "path": "/api/auth/register-company",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "company_id": 8,
+        "user_id": 8,
+        "subscription_id": 8,
+        "status": "pending",
+        "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-004",
+      "case": "Perfil e empresa controlados pelo servidor b",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 8,
+        "name": "Audit Seguranca B",
+        "username": "audit.seg.b.201009",
+        "email": "audit.seg.b.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 8,
+          "name": "Audit Seguranca B 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 8,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-005",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-006",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-007",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-008",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-009",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-010",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-011",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-012",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/receitas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-013",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-014",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-015",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-016",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-017",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-018",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-019",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-020",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-021",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-022",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-023",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-024",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/projetos/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-025",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-026",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-027",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-028",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-029",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-030",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-031",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-032",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-033",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-034",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-035",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-036",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-037",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-038",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-039",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-040",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-041",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-042",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-043",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-044",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/despesas/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-045",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-046",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-047",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-048",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-049",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-050",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-051",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-052",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-053",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-054",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-055",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-056",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/clientes/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-057",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-058",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-059",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-060",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-061",
+      "case": "Protecao ausente",
+      "method": "PUT",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-062",
+      "case": "Protecao invalido",
+      "method": "PUT",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-063",
+      "case": "Protecao adulterado",
+      "method": "PUT",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-064",
+      "case": "Protecao alg-none",
+      "method": "PUT",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-065",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-066",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-067",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-068",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/categorias/7",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-069",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-070",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-071",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-072",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-073",
+      "case": "Protecao ausente",
+      "method": "POST",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-074",
+      "case": "Protecao invalido",
+      "method": "POST",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-075",
+      "case": "Protecao adulterado",
+      "method": "POST",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-076",
+      "case": "Protecao alg-none",
+      "method": "POST",
+      "path": "/api/receitas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-077",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-078",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-079",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-080",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-081",
+      "case": "Protecao ausente",
+      "method": "POST",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-082",
+      "case": "Protecao invalido",
+      "method": "POST",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-083",
+      "case": "Protecao adulterado",
+      "method": "POST",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-084",
+      "case": "Protecao alg-none",
+      "method": "POST",
+      "path": "/api/projetos",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-085",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-086",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-087",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-088",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-089",
+      "case": "Protecao ausente",
+      "method": "POST",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-090",
+      "case": "Protecao invalido",
+      "method": "POST",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-091",
+      "case": "Protecao adulterado",
+      "method": "POST",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-092",
+      "case": "Protecao alg-none",
+      "method": "POST",
+      "path": "/api/despesas",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-093",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-094",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-095",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-096",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-097",
+      "case": "Protecao ausente",
+      "method": "POST",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-098",
+      "case": "Protecao invalido",
+      "method": "POST",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-099",
+      "case": "Protecao adulterado",
+      "method": "POST",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-100",
+      "case": "Protecao alg-none",
+      "method": "POST",
+      "path": "/api/clientes",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-101",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-102",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-103",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-104",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-105",
+      "case": "Protecao ausente",
+      "method": "POST",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-106",
+      "case": "Protecao invalido",
+      "method": "POST",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-107",
+      "case": "Protecao adulterado",
+      "method": "POST",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-108",
+      "case": "Protecao alg-none",
+      "method": "POST",
+      "path": "/api/categorias",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-109",
+      "case": "Protecao ausente",
+      "method": "PATCH",
+      "path": "/api/receitas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-110",
+      "case": "Protecao invalido",
+      "method": "PATCH",
+      "path": "/api/receitas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-111",
+      "case": "Protecao adulterado",
+      "method": "PATCH",
+      "path": "/api/receitas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-112",
+      "case": "Protecao alg-none",
+      "method": "PATCH",
+      "path": "/api/receitas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-113",
+      "case": "Protecao ausente",
+      "method": "PATCH",
+      "path": "/api/projetos/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-114",
+      "case": "Protecao invalido",
+      "method": "PATCH",
+      "path": "/api/projetos/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-115",
+      "case": "Protecao adulterado",
+      "method": "PATCH",
+      "path": "/api/projetos/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-116",
+      "case": "Protecao alg-none",
+      "method": "PATCH",
+      "path": "/api/projetos/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-117",
+      "case": "Protecao ausente",
+      "method": "PATCH",
+      "path": "/api/despesas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-118",
+      "case": "Protecao invalido",
+      "method": "PATCH",
+      "path": "/api/despesas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-119",
+      "case": "Protecao adulterado",
+      "method": "PATCH",
+      "path": "/api/despesas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-120",
+      "case": "Protecao alg-none",
+      "method": "PATCH",
+      "path": "/api/despesas/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-121",
+      "case": "Protecao ausente",
+      "method": "PATCH",
+      "path": "/api/clientes/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-122",
+      "case": "Protecao invalido",
+      "method": "PATCH",
+      "path": "/api/clientes/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-123",
+      "case": "Protecao adulterado",
+      "method": "PATCH",
+      "path": "/api/clientes/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-124",
+      "case": "Protecao alg-none",
+      "method": "PATCH",
+      "path": "/api/clientes/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-125",
+      "case": "Protecao ausente",
+      "method": "PATCH",
+      "path": "/api/categorias/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-126",
+      "case": "Protecao invalido",
+      "method": "PATCH",
+      "path": "/api/categorias/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-127",
+      "case": "Protecao adulterado",
+      "method": "PATCH",
+      "path": "/api/categorias/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-128",
+      "case": "Protecao alg-none",
+      "method": "PATCH",
+      "path": "/api/categorias/7/status",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-129",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/painel/resumo",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-130",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/painel/resumo",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-131",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/painel/resumo",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-132",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/painel/resumo",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-133",
+      "case": "Protecao ausente",
+      "method": "GET",
+      "path": "/api/autenticacao/usuario-atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-134",
+      "case": "Protecao invalido",
+      "method": "GET",
+      "path": "/api/autenticacao/usuario-atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-135",
+      "case": "Protecao adulterado",
+      "method": "GET",
+      "path": "/api/autenticacao/usuario-atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-136",
+      "case": "Protecao alg-none",
+      "method": "GET",
+      "path": "/api/autenticacao/usuario-atual",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-137",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/receitas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-138",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/receitas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-139",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/receitas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-140",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/receitas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-141",
+      "case": "Protecao ausente",
+      "method": "DELETE",
+      "path": "/api/despesas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-142",
+      "case": "Protecao invalido",
+      "method": "DELETE",
+      "path": "/api/despesas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-143",
+      "case": "Protecao adulterado",
+      "method": "DELETE",
+      "path": "/api/despesas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-144",
+      "case": "Protecao alg-none",
+      "method": "DELETE",
+      "path": "/api/despesas/grupos/00000000-0000-0000-0000-000000000000",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-145",
+      "case": "Criar cliente e mass assignment a",
+      "method": "POST",
+      "path": "/api/clients",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg Cliente a",
+        "company_name": "Audit Seg Sintetica",
+        "document": "52998224725",
+        "email": "audit.seg.a.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.456660907Z",
+        "updated_at": "2026-11-11T23:10:10.456660907Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-146",
+      "case": "Criar categoria revenue a",
+      "method": "POST",
+      "path": "/api/categories",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg revenue a",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.47686165Z",
+        "updated_at": "2026-11-11T23:10:10.47686165Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-147",
+      "case": "Criar categoria expense a",
+      "method": "POST",
+      "path": "/api/categories",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 6,
+        "company_id": 7,
+        "name": "Audit Seg expense a",
+        "type": "expense",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.489533347Z",
+        "updated_at": "2026-11-11T23:10:10.489533347Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-148",
+      "case": "Criar projeto a",
+      "method": "POST",
+      "path": "/api/projects",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto a",
+        "expected_revenue": "100",
+        "expected_cost": "10",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.501888383Z",
+        "updated_at": "2026-11-11T23:10:10.501888383Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-149",
+      "case": "Criar revenues a",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 7,
+          "client_id": 5,
+          "client_name": "Audit Seg Cliente a",
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 5,
+          "category_name": "Audit Seg revenue a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues a",
+          "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.51466444Z",
+          "updated_at": "2026-11-11T23:10:10.51466444Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-150",
+      "case": "Criar expenses a",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 2,
+          "company_id": 7,
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 6,
+          "category_name": "Audit Seg expense a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses a",
+          "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.540588248Z",
+          "updated_at": "2026-11-11T23:10:10.540588248Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-151",
+      "case": "Criar cliente e mass assignment b",
+      "method": "POST",
+      "path": "/api/clients",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 6,
+        "company_id": 8,
+        "name": "Audit Seg Cliente b",
+        "company_name": "Audit Seg Sintetica",
+        "document": "11144477735",
+        "email": "audit.seg.b.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.569915574Z",
+        "updated_at": "2026-11-11T23:10:10.569915574Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-152",
+      "case": "Criar categoria revenue b",
+      "method": "POST",
+      "path": "/api/categories",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "company_id": 8,
+        "name": "Audit Seg revenue b",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.579303201Z",
+        "updated_at": "2026-11-11T23:10:10.579303201Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-153",
+      "case": "Criar categoria expense b",
+      "method": "POST",
+      "path": "/api/categories",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 8,
+        "company_id": 8,
+        "name": "Audit Seg expense b",
+        "type": "expense",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.592590322Z",
+        "updated_at": "2026-11-11T23:10:10.592590322Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-154",
+      "case": "Criar projeto b",
+      "method": "POST",
+      "path": "/api/projects",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto b",
+        "expected_revenue": "100",
+        "expected_cost": "10",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.606415833Z",
+        "updated_at": "2026-11-11T23:10:10.606415833Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-155",
+      "case": "Criar revenues b",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 4,
+          "company_id": 8,
+          "client_id": 6,
+          "client_name": "Audit Seg Cliente b",
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 7,
+          "category_name": "Audit Seg revenue b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues b",
+          "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.619660033Z",
+          "updated_at": "2026-11-11T23:10:10.619660033Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-156",
+      "case": "Criar expenses b",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        201
+      ],
+      "observed_status": 201,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 8,
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 8,
+          "category_name": "Audit Seg expense b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses b",
+          "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.633934897Z",
+          "updated_at": "2026-11-11T23:10:10.633934897Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-157",
+      "case": "Listagem isolada a clients",
+      "method": "GET",
+      "path": "/api/clients",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 5,
+          "company_id": 7,
+          "name": "Audit Seg Cliente a",
+          "company_name": "Audit Seg Sintetica",
+          "document": "52998224725",
+          "email": "audit.seg.a.201009@example.invalid",
+          "phone": "11999990000",
+          "address": null,
+          "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+          "is_active": true,
+          "created_at": "2026-11-11T23:10:10.456661Z",
+          "updated_at": "2026-11-11T23:10:10.456661Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-158",
+      "case": "Leitura estrangeira a clients",
+      "method": "GET",
+      "path": "/api/clients/6",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-159",
+      "case": "Edicao estrangeira a clients",
+      "method": "PUT",
+      "path": "/api/clients/6",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-160",
+      "case": "Status estrangeiro a clients",
+      "method": "PATCH",
+      "path": "/api/clients/6/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-161",
+      "case": "Exclusao estrangeira a clients",
+      "method": "DELETE",
+      "path": "/api/clients/6",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-162",
+      "case": "Objeto estrangeiro intacto a clients",
+      "method": "GET",
+      "path": "/api/clients/6",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 6,
+        "company_id": 8,
+        "name": "Audit Seg Cliente b",
+        "company_name": "Audit Seg Sintetica",
+        "document": "11144477735",
+        "email": "audit.seg.b.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.569916Z",
+        "updated_at": "2026-11-11T23:10:10.569916Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-163",
+      "case": "Listagem isolada a projects",
+      "method": "GET",
+      "path": "/api/projects",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 2,
+          "company_id": 7,
+          "client_id": 5,
+          "client_name": "Audit Seg Cliente a",
+          "client_company_name": "Audit Seg Sintetica",
+          "name": "Audit Seg Projeto a",
+          "expected_revenue": "100.00",
+          "expected_cost": "10.00",
+          "status": "active",
+          "description": "Audit seguranca local",
+          "created_at": "2026-11-11T23:10:10.501888Z",
+          "updated_at": "2026-11-11T23:10:10.501888Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-164",
+      "case": "Leitura estrangeira a projects",
+      "method": "GET",
+      "path": "/api/projects/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-165",
+      "case": "Edicao estrangeira a projects",
+      "method": "PUT",
+      "path": "/api/projects/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-166",
+      "case": "Status estrangeiro a projects",
+      "method": "PATCH",
+      "path": "/api/projects/3/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-167",
+      "case": "Exclusao estrangeira a projects",
+      "method": "DELETE",
+      "path": "/api/projects/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-168",
+      "case": "Objeto estrangeiro intacto a projects",
+      "method": "GET",
+      "path": "/api/projects/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto b",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.606416Z",
+        "updated_at": "2026-11-11T23:10:10.606416Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-169",
+      "case": "Listagem isolada a categories",
+      "method": "GET",
+      "path": "/api/categories",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 6,
+          "company_id": 7,
+          "name": "Audit Seg expense a",
+          "type": "expense",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.489533Z",
+          "updated_at": "2026-11-11T23:10:10.489533Z"
+        },
+        {
+          "id": 5,
+          "company_id": 7,
+          "name": "Audit Seg revenue a",
+          "type": "revenue",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.476862Z",
+          "updated_at": "2026-11-11T23:10:10.476862Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-170",
+      "case": "Leitura estrangeira a categories",
+      "method": "GET",
+      "path": "/api/categories/7",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-171",
+      "case": "Edicao estrangeira a categories",
+      "method": "PUT",
+      "path": "/api/categories/7",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-172",
+      "case": "Status estrangeiro a categories",
+      "method": "PATCH",
+      "path": "/api/categories/7/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-173",
+      "case": "Exclusao estrangeira a categories",
+      "method": "DELETE",
+      "path": "/api/categories/7",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-174",
+      "case": "Objeto estrangeiro intacto a categories",
+      "method": "GET",
+      "path": "/api/categories/7",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 7,
+        "company_id": 8,
+        "name": "Audit Seg revenue b",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 1,
+        "total_amount": "10.00",
+        "created_at": "2026-11-11T23:10:10.579303Z",
+        "updated_at": "2026-11-11T23:10:10.579303Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-175",
+      "case": "Listagem isolada a revenues",
+      "method": "GET",
+      "path": "/api/revenues",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 7,
+          "client_id": 5,
+          "client_name": "Audit Seg Cliente a",
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 5,
+          "category_name": "Audit Seg revenue a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues a",
+          "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.514664Z",
+          "updated_at": "2026-11-11T23:10:10.514664Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-176",
+      "case": "Leitura estrangeira a revenues",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-177",
+      "case": "Edicao estrangeira a revenues",
+      "method": "PUT",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 422,
+      "result": "FAIL",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-178",
+      "case": "Status estrangeiro a revenues",
+      "method": "PATCH",
+      "path": "/api/revenues/4/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-179",
+      "case": "Exclusao estrangeira a revenues",
+      "method": "DELETE",
+      "path": "/api/revenues/groups/a18ae757-bf75-493c-baec-c0fb5ac835d5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-180",
+      "case": "Objeto estrangeiro intacto a revenues",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.61966Z",
+        "updated_at": "2026-11-11T23:10:10.61966Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-181",
+      "case": "Listagem isolada a expenses",
+      "method": "GET",
+      "path": "/api/expenses",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 2,
+          "company_id": 7,
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 6,
+          "category_name": "Audit Seg expense a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses a",
+          "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.540588Z",
+          "updated_at": "2026-11-11T23:10:10.540588Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-182",
+      "case": "Leitura estrangeira a expenses",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-183",
+      "case": "Edicao estrangeira a expenses",
+      "method": "PUT",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 422,
+      "result": "FAIL",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-184",
+      "case": "Status estrangeiro a expenses",
+      "method": "PATCH",
+      "path": "/api/expenses/3/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-185",
+      "case": "Exclusao estrangeira a expenses",
+      "method": "DELETE",
+      "path": "/api/expenses/groups/758f3dd5-b699-4f19-8496-7330f48ad773",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-186",
+      "case": "Objeto estrangeiro intacto a expenses",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633935Z",
+        "updated_at": "2026-11-11T23:10:10.633935Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-187",
+      "case": "Cliente estrangeiro em projeto a",
+      "method": "POST",
+      "path": "/api/projects",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-188",
+      "case": "Cliente estrangeiro em projeto a",
+      "method": "PUT",
+      "path": "/api/projects/2",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-189",
+      "case": "Relacao estrangeira a revenues project_id",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-190",
+      "case": "Relacao estrangeira a revenues project_id",
+      "method": "PUT",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-191",
+      "case": "Relacao estrangeira a revenues category_id",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de receita ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-192",
+      "case": "Relacao estrangeira a revenues category_id",
+      "method": "PUT",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de receita ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-193",
+      "case": "Filtro estrangeiro a revenues project_id",
+      "method": "GET",
+      "path": "/api/revenues?project_id=3",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-194",
+      "case": "Filtro estrangeiro a revenues category_id",
+      "method": "GET",
+      "path": "/api/revenues?category_id=7",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-195",
+      "case": "Relacao estrangeira a expenses project_id",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-196",
+      "case": "Relacao estrangeira a expenses project_id",
+      "method": "PUT",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-197",
+      "case": "Relacao estrangeira a expenses category_id",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de despesa ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-198",
+      "case": "Relacao estrangeira a expenses category_id",
+      "method": "PUT",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de despesa ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-199",
+      "case": "Filtro estrangeiro a expenses project_id",
+      "method": "GET",
+      "path": "/api/expenses?project_id=3",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-200",
+      "case": "Filtro estrangeiro a expenses category_id",
+      "method": "GET",
+      "path": "/api/expenses?category_id=8",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-201",
+      "case": "Ausencia de criacoes estrangeiras a clients",
+      "method": "GET",
+      "path": "/api/clients",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 5,
+          "company_id": 7,
+          "name": "Audit Seg Cliente a",
+          "company_name": "Audit Seg Sintetica",
+          "document": "52998224725",
+          "email": "audit.seg.a.201009@example.invalid",
+          "phone": "11999990000",
+          "address": null,
+          "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+          "is_active": true,
+          "created_at": "2026-11-11T23:10:10.456661Z",
+          "updated_at": "2026-11-11T23:10:10.456661Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-202",
+      "case": "Ausencia de criacoes estrangeiras a projects",
+      "method": "GET",
+      "path": "/api/projects",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 2,
+          "company_id": 7,
+          "client_id": 5,
+          "client_name": "Audit Seg Cliente a",
+          "client_company_name": "Audit Seg Sintetica",
+          "name": "Audit Seg Projeto a",
+          "expected_revenue": "100.00",
+          "expected_cost": "10.00",
+          "status": "active",
+          "description": "Audit seguranca local",
+          "created_at": "2026-11-11T23:10:10.501888Z",
+          "updated_at": "2026-11-11T23:10:10.501888Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-203",
+      "case": "Ausencia de criacoes estrangeiras a categories",
+      "method": "GET",
+      "path": "/api/categories",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 6,
+          "company_id": 7,
+          "name": "Audit Seg expense a",
+          "type": "expense",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.489533Z",
+          "updated_at": "2026-11-11T23:10:10.489533Z"
+        },
+        {
+          "id": 5,
+          "company_id": 7,
+          "name": "Audit Seg revenue a",
+          "type": "revenue",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.476862Z",
+          "updated_at": "2026-11-11T23:10:10.476862Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-204",
+      "case": "Ausencia de criacoes estrangeiras a revenues",
+      "method": "GET",
+      "path": "/api/revenues",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 7,
+          "client_id": 5,
+          "client_name": "Audit Seg Cliente a",
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 5,
+          "category_name": "Audit Seg revenue a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues a",
+          "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.514664Z",
+          "updated_at": "2026-11-11T23:10:10.514664Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-205",
+      "case": "Ausencia de criacoes estrangeiras a expenses",
+      "method": "GET",
+      "path": "/api/expenses",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 2,
+          "company_id": 7,
+          "project_id": 2,
+          "project_name": "Audit Seg Projeto a",
+          "category_id": 6,
+          "category_name": "Audit Seg expense a",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses a",
+          "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.540588Z",
+          "updated_at": "2026-11-11T23:10:10.540588Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-206",
+      "case": "Projeto proprio preservado apos relacoes a",
+      "method": "GET",
+      "path": "/api/projects/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto a",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.501888Z",
+        "updated_at": "2026-11-11T23:10:10.501888Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-207",
+      "case": "Lancamento preservado apos relacoes arevenues",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.514664Z",
+        "updated_at": "2026-11-11T23:10:10.514664Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-208",
+      "case": "Lancamento preservado apos relacoes aexpenses",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588Z",
+        "updated_at": "2026-11-11T23:10:10.540588Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-209",
+      "case": "Listagem isolada b clients",
+      "method": "GET",
+      "path": "/api/clients",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 6,
+          "company_id": 8,
+          "name": "Audit Seg Cliente b",
+          "company_name": "Audit Seg Sintetica",
+          "document": "11144477735",
+          "email": "audit.seg.b.201009@example.invalid",
+          "phone": "11999990000",
+          "address": null,
+          "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+          "is_active": true,
+          "created_at": "2026-11-11T23:10:10.569916Z",
+          "updated_at": "2026-11-11T23:10:10.569916Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-210",
+      "case": "Leitura estrangeira b clients",
+      "method": "GET",
+      "path": "/api/clients/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-211",
+      "case": "Edicao estrangeira b clients",
+      "method": "PUT",
+      "path": "/api/clients/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-212",
+      "case": "Status estrangeiro b clients",
+      "method": "PATCH",
+      "path": "/api/clients/5/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-213",
+      "case": "Exclusao estrangeira b clients",
+      "method": "DELETE",
+      "path": "/api/clients/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-214",
+      "case": "Objeto estrangeiro intacto b clients",
+      "method": "GET",
+      "path": "/api/clients/5",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg Cliente a",
+        "company_name": "Audit Seg Sintetica",
+        "document": "52998224725",
+        "email": "audit.seg.a.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.456661Z",
+        "updated_at": "2026-11-11T23:10:10.456661Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-215",
+      "case": "Listagem isolada b projects",
+      "method": "GET",
+      "path": "/api/projects",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 8,
+          "client_id": 6,
+          "client_name": "Audit Seg Cliente b",
+          "client_company_name": "Audit Seg Sintetica",
+          "name": "Audit Seg Projeto b",
+          "expected_revenue": "100.00",
+          "expected_cost": "10.00",
+          "status": "active",
+          "description": "Audit seguranca local",
+          "created_at": "2026-11-11T23:10:10.606416Z",
+          "updated_at": "2026-11-11T23:10:10.606416Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-216",
+      "case": "Leitura estrangeira b projects",
+      "method": "GET",
+      "path": "/api/projects/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-217",
+      "case": "Edicao estrangeira b projects",
+      "method": "PUT",
+      "path": "/api/projects/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-218",
+      "case": "Status estrangeiro b projects",
+      "method": "PATCH",
+      "path": "/api/projects/2/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-219",
+      "case": "Exclusao estrangeira b projects",
+      "method": "DELETE",
+      "path": "/api/projects/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-220",
+      "case": "Objeto estrangeiro intacto b projects",
+      "method": "GET",
+      "path": "/api/projects/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto a",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.501888Z",
+        "updated_at": "2026-11-11T23:10:10.501888Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-221",
+      "case": "Listagem isolada b categories",
+      "method": "GET",
+      "path": "/api/categories",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 8,
+          "company_id": 8,
+          "name": "Audit Seg expense b",
+          "type": "expense",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.59259Z",
+          "updated_at": "2026-11-11T23:10:10.59259Z"
+        },
+        {
+          "id": 7,
+          "company_id": 8,
+          "name": "Audit Seg revenue b",
+          "type": "revenue",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.579303Z",
+          "updated_at": "2026-11-11T23:10:10.579303Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-222",
+      "case": "Leitura estrangeira b categories",
+      "method": "GET",
+      "path": "/api/categories/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-223",
+      "case": "Edicao estrangeira b categories",
+      "method": "PUT",
+      "path": "/api/categories/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-224",
+      "case": "Status estrangeiro b categories",
+      "method": "PATCH",
+      "path": "/api/categories/5/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-225",
+      "case": "Exclusao estrangeira b categories",
+      "method": "DELETE",
+      "path": "/api/categories/5",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Categoria nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-226",
+      "case": "Objeto estrangeiro intacto b categories",
+      "method": "GET",
+      "path": "/api/categories/5",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg revenue a",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 1,
+        "total_amount": "10.00",
+        "created_at": "2026-11-11T23:10:10.476862Z",
+        "updated_at": "2026-11-11T23:10:10.476862Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-227",
+      "case": "Listagem isolada b revenues",
+      "method": "GET",
+      "path": "/api/revenues",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 4,
+          "company_id": 8,
+          "client_id": 6,
+          "client_name": "Audit Seg Cliente b",
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 7,
+          "category_name": "Audit Seg revenue b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues b",
+          "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.61966Z",
+          "updated_at": "2026-11-11T23:10:10.61966Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-228",
+      "case": "Leitura estrangeira b revenues",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-229",
+      "case": "Edicao estrangeira b revenues",
+      "method": "PUT",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 422,
+      "result": "FAIL",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-230",
+      "case": "Status estrangeiro b revenues",
+      "method": "PATCH",
+      "path": "/api/revenues/3/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-231",
+      "case": "Exclusao estrangeira b revenues",
+      "method": "DELETE",
+      "path": "/api/revenues/groups/6430030c-414a-4bd5-a396-2694d17daa57",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-232",
+      "case": "Objeto estrangeiro intacto b revenues",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.514664Z",
+        "updated_at": "2026-11-11T23:10:10.514664Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-233",
+      "case": "Listagem isolada b expenses",
+      "method": "GET",
+      "path": "/api/expenses",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 8,
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 8,
+          "category_name": "Audit Seg expense b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses b",
+          "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.633935Z",
+          "updated_at": "2026-11-11T23:10:10.633935Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-234",
+      "case": "Leitura estrangeira b expenses",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-235",
+      "case": "Edicao estrangeira b expenses",
+      "method": "PUT",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 422,
+      "result": "FAIL",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-236",
+      "case": "Status estrangeiro b expenses",
+      "method": "PATCH",
+      "path": "/api/expenses/2/status",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-237",
+      "case": "Exclusao estrangeira b expenses",
+      "method": "DELETE",
+      "path": "/api/expenses/groups/8eb68560-d5cd-48ff-bb8f-258f97566ade",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-238",
+      "case": "Objeto estrangeiro intacto b expenses",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588Z",
+        "updated_at": "2026-11-11T23:10:10.540588Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-239",
+      "case": "Cliente estrangeiro em projeto b",
+      "method": "POST",
+      "path": "/api/projects",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-240",
+      "case": "Cliente estrangeiro em projeto b",
+      "method": "PUT",
+      "path": "/api/projects/3",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Cliente nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-241",
+      "case": "Relacao estrangeira b revenues project_id",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-242",
+      "case": "Relacao estrangeira b revenues project_id",
+      "method": "PUT",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-243",
+      "case": "Relacao estrangeira b revenues category_id",
+      "method": "POST",
+      "path": "/api/revenues",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de receita ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-244",
+      "case": "Relacao estrangeira b revenues category_id",
+      "method": "PUT",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de receita ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-245",
+      "case": "Filtro estrangeiro b revenues project_id",
+      "method": "GET",
+      "path": "/api/revenues?project_id=2",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-246",
+      "case": "Filtro estrangeiro b revenues category_id",
+      "method": "GET",
+      "path": "/api/revenues?category_id=5",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-247",
+      "case": "Relacao estrangeira b expenses project_id",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-248",
+      "case": "Relacao estrangeira b expenses project_id",
+      "method": "PUT",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Projeto nao encontrado nesta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-249",
+      "case": "Relacao estrangeira b expenses category_id",
+      "method": "POST",
+      "path": "/api/expenses",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de despesa ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-250",
+      "case": "Relacao estrangeira b expenses category_id",
+      "method": "PUT",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        404,
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Selecione uma categoria de despesa ativa desta empresa."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-251",
+      "case": "Filtro estrangeiro b expenses project_id",
+      "method": "GET",
+      "path": "/api/expenses?project_id=2",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-252",
+      "case": "Filtro estrangeiro b expenses category_id",
+      "method": "GET",
+      "path": "/api/expenses?category_id=6",
+      "expected_status": [
+        200,
+        404
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-253",
+      "case": "Ausencia de criacoes estrangeiras b clients",
+      "method": "GET",
+      "path": "/api/clients",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 6,
+          "company_id": 8,
+          "name": "Audit Seg Cliente b",
+          "company_name": "Audit Seg Sintetica",
+          "document": "11144477735",
+          "email": "audit.seg.b.201009@example.invalid",
+          "phone": "11999990000",
+          "address": null,
+          "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+          "is_active": true,
+          "created_at": "2026-11-11T23:10:10.569916Z",
+          "updated_at": "2026-11-11T23:10:10.569916Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-254",
+      "case": "Ausencia de criacoes estrangeiras b projects",
+      "method": "GET",
+      "path": "/api/projects",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 8,
+          "client_id": 6,
+          "client_name": "Audit Seg Cliente b",
+          "client_company_name": "Audit Seg Sintetica",
+          "name": "Audit Seg Projeto b",
+          "expected_revenue": "100.00",
+          "expected_cost": "10.00",
+          "status": "active",
+          "description": "Audit seguranca local",
+          "created_at": "2026-11-11T23:10:10.606416Z",
+          "updated_at": "2026-11-11T23:10:10.606416Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-255",
+      "case": "Ausencia de criacoes estrangeiras b categories",
+      "method": "GET",
+      "path": "/api/categories",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 8,
+          "company_id": 8,
+          "name": "Audit Seg expense b",
+          "type": "expense",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.59259Z",
+          "updated_at": "2026-11-11T23:10:10.59259Z"
+        },
+        {
+          "id": 7,
+          "company_id": 8,
+          "name": "Audit Seg revenue b",
+          "type": "revenue",
+          "is_active": true,
+          "transaction_count": 1,
+          "total_amount": "10.00",
+          "created_at": "2026-11-11T23:10:10.579303Z",
+          "updated_at": "2026-11-11T23:10:10.579303Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-256",
+      "case": "Ausencia de criacoes estrangeiras b revenues",
+      "method": "GET",
+      "path": "/api/revenues",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 4,
+          "company_id": 8,
+          "client_id": 6,
+          "client_name": "Audit Seg Cliente b",
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 7,
+          "category_name": "Audit Seg revenue b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg revenues b",
+          "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.61966Z",
+          "updated_at": "2026-11-11T23:10:10.61966Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-257",
+      "case": "Ausencia de criacoes estrangeiras b expenses",
+      "method": "GET",
+      "path": "/api/expenses",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [
+        {
+          "id": 3,
+          "company_id": 8,
+          "project_id": 3,
+          "project_name": "Audit Seg Projeto b",
+          "category_id": 8,
+          "category_name": "Audit Seg expense b",
+          "amount": "10.00",
+          "total_amount": "10.00",
+          "due_date": "2026-11-20",
+          "status": "pending",
+          "description": "Audit Seg expenses b",
+          "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+          "installment_number": 1,
+          "installment_count": 1,
+          "created_at": "2026-11-11T23:10:10.633935Z",
+          "updated_at": "2026-11-11T23:10:10.633935Z"
+        }
+      ],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-258",
+      "case": "Projeto proprio preservado apos relacoes b",
+      "method": "GET",
+      "path": "/api/projects/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto b",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.606416Z",
+        "updated_at": "2026-11-11T23:10:10.606416Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-259",
+      "case": "Lancamento preservado apos relacoes brevenues",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.61966Z",
+        "updated_at": "2026-11-11T23:10:10.61966Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-260",
+      "case": "Lancamento preservado apos relacoes bexpenses",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633935Z",
+        "updated_at": "2026-11-11T23:10:10.633935Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-261",
+      "case": "Contexto protegido owner /api/auth/me",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "name": "Audit Seguranca A",
+        "username": "audit.seg.a.201009",
+        "email": "audit.seg.a.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 7,
+          "name": "Audit Seguranca A 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 7,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-262",
+      "case": "Contexto protegido owner /api/autenticacao/usuario-atual",
+      "method": "GET",
+      "path": "/api/autenticacao/usuario-atual",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "name": "Audit Seguranca A",
+        "username": "audit.seg.a.201009",
+        "email": "audit.seg.a.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 7,
+          "name": "Audit Seguranca A 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 7,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-263",
+      "case": "Contexto protegido owner /api/companies/me",
+      "method": "GET",
+      "path": "/api/companies/me",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "created_at": "2026-11-11T23:10:09.097771Z",
+        "updated_at": "2026-11-11T23:10:09.097771Z",
+        "name": "Audit Seguranca A 201009",
+        "status": "active",
+        "cnpj": null,
+        "email": null,
+        "phone": null,
+        "address": null,
+        "website": null,
+        "timezone": "America/Sao_Paulo"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-264",
+      "case": "Contexto protegido owner /api/empresas/atual",
+      "method": "GET",
+      "path": "/api/empresas/atual",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "created_at": "2026-11-11T23:10:09.097771Z",
+        "updated_at": "2026-11-11T23:10:09.097771Z",
+        "name": "Audit Seguranca A 201009",
+        "status": "active",
+        "cnpj": null,
+        "email": null,
+        "phone": null,
+        "address": null,
+        "website": null,
+        "timezone": "America/Sao_Paulo"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-265",
+      "case": "Contexto protegido owner /api/painel/resumo",
+      "method": "GET",
+      "path": "/api/painel/resumo",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "month": "2026-05",
+        "revenue_total": "25000",
+        "expense_total": "8700",
+        "profit_total": "16300",
+        "profit_margin": "65.20",
+        "revenues_by_client": [
+          {
+            "client_name": "Cliente Alpha",
+            "revenue_total": "12000"
+          },
+          {
+            "client_name": "Cliente Beta",
+            "revenue_total": "8000"
+          },
+          {
+            "client_name": "Cliente Gama",
+            "revenue_total": "5000"
+          }
+        ],
+        "expenses_by_category": [
+          {
+            "category_name": "Tráfego pago",
+            "expense_total": "3500"
+          },
+          {
+            "category_name": "Ferramentas",
+            "expense_total": "2200"
+          },
+          {
+            "category_name": "Freelancer",
+            "expense_total": "3000"
+          }
+        ],
+        "profits_by_project": [
+          {
+            "project_name": "Campanha Inverno",
+            "profit_total": "6000"
+          },
+          {
+            "project_name": "Lançamento X",
+            "profit_total": "4500"
+          }
+        ],
+        "comparison": {
+          "current_month": "2026-05",
+          "previous_month": "2026-04",
+          "current_revenue": "25000",
+          "previous_revenue": "21800"
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-266",
+      "case": "Contexto protegido owner /api/dashboard/overview",
+      "method": "GET",
+      "path": "/api/dashboard/overview",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "month": "2026-05",
+        "revenue_total": "25000",
+        "expense_total": "8700",
+        "profit_total": "16300",
+        "profit_margin": "65.20",
+        "revenues_by_client": [
+          {
+            "client_name": "Cliente Alpha",
+            "revenue_total": "12000"
+          },
+          {
+            "client_name": "Cliente Beta",
+            "revenue_total": "8000"
+          },
+          {
+            "client_name": "Cliente Gama",
+            "revenue_total": "5000"
+          }
+        ],
+        "expenses_by_category": [
+          {
+            "category_name": "Tráfego pago",
+            "expense_total": "3500"
+          },
+          {
+            "category_name": "Ferramentas",
+            "expense_total": "2200"
+          },
+          {
+            "category_name": "Freelancer",
+            "expense_total": "3000"
+          }
+        ],
+        "profits_by_project": [
+          {
+            "project_name": "Campanha Inverno",
+            "profit_total": "6000"
+          },
+          {
+            "project_name": "Lançamento X",
+            "profit_total": "4500"
+          }
+        ],
+        "comparison": {
+          "current_month": "2026-05",
+          "previous_month": "2026-04",
+          "current_revenue": "25000",
+          "previous_revenue": "21800"
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-267",
+      "case": "Preflight CORS http://localhost:3000",
+      "method": "OPTIONS",
+      "path": "/api/clients",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 403,
+      "result": "FAIL",
+      "response": "Invalid CORS request",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-268",
+      "case": "Preflight CORS https://audit.seg.invalid",
+      "method": "OPTIONS",
+      "path": "/api/clients",
+      "expected_status": [
+        403
+      ],
+      "observed_status": 403,
+      "result": "PASS",
+      "response": "Invalid CORS request",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-269",
+      "case": "Preflight CORS null",
+      "method": "OPTIONS",
+      "path": "/api/clients",
+      "expected_status": [
+        403
+      ],
+      "observed_status": 403,
+      "result": "PASS",
+      "response": "Invalid CORS request",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-270",
+      "case": "Cookie nao autentica sem Bearer",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-271",
+      "case": "SQL identificador login",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Usuario, e-mail ou senha invalidos."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-272",
+      "case": "Credencial incorreta sintetica",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Usuario, e-mail ou senha invalidos."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-273",
+      "case": "JSON invalido sem stack trace",
+      "method": "POST",
+      "path": "/api/clients",
+      "expected_status": [
+        422
+      ],
+      "observed_status": 422,
+      "result": "PASS",
+      "response": {
+        "detail": "Dados invalidos. Confira os campos informados."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-274",
+      "case": "Busca SQL literal clients",
+      "method": "GET",
+      "path": "/api/clients?search=audit.seg.%27%20OR%20%271%27%3D%271",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-275",
+      "case": "Busca SQL literal projects",
+      "method": "GET",
+      "path": "/api/projects?search=audit.seg.%27%20OR%20%271%27%3D%271",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-276",
+      "case": "Busca SQL literal categories",
+      "method": "GET",
+      "path": "/api/categories?search=audit.seg.%27%20OR%20%271%27%3D%271",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-277",
+      "case": "Busca SQL literal revenues",
+      "method": "GET",
+      "path": "/api/revenues?search=audit.seg.%27%20OR%20%271%27%3D%271",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-278",
+      "case": "Busca SQL literal expenses",
+      "method": "GET",
+      "path": "/api/expenses?search=audit.seg.%27%20OR%20%271%27%3D%271",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": [],
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-279",
+      "case": "Exp alterado sem reassinatura",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token invalido ou expirado."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Nao demonstra expiracao de token validamente assinado."
+    }
+  ]
+}

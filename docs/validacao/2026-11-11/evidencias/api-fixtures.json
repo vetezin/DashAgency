@@ -1,0 +1,480 @@
+{
+  "main": {
+    "username": "audit.api.1111c",
+    "email": "audit.api.1111c@example.invalid",
+    "cadastro": {
+      "company_id": 9,
+      "user_id": 9,
+      "subscription_id": 9,
+      "status": "pending",
+      "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura."
+    },
+    "user": {
+      "id": 9,
+      "name": "Responsavel API main",
+      "username": "audit.api.1111c",
+      "email": "audit.api.1111c@example.invalid",
+      "is_active": true,
+      "role": "owner",
+      "company": {
+        "id": 9,
+        "name": "Auditoria API main 1111c",
+        "status": "active"
+      },
+      "subscription": {
+        "id": 9,
+        "status": "pending",
+        "plan_id": 1,
+        "plan_code": "starter",
+        "plan_name": "Inicial",
+        "expires_at": null,
+        "access_active": false
+      }
+    }
+  },
+  "other": {
+    "username": "audit.api.1111c.other",
+    "email": "audit.api.1111c.other@example.invalid",
+    "cadastro": {
+      "company_id": 10,
+      "user_id": 10,
+      "subscription_id": 10,
+      "status": "pending",
+      "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura."
+    },
+    "user": {
+      "id": 10,
+      "name": "Responsavel API other",
+      "username": "audit.api.1111c.other",
+      "email": "audit.api.1111c.other@example.invalid",
+      "is_active": true,
+      "role": "owner",
+      "company": {
+        "id": 10,
+        "name": "Auditoria API other 1111c",
+        "status": "active"
+      },
+      "subscription": {
+        "id": 10,
+        "status": "pending",
+        "plan_id": 1,
+        "plan_code": "starter",
+        "plan_name": "Inicial",
+        "expires_at": null,
+        "access_active": false
+      }
+    }
+  },
+  "cliente": 7,
+  "categorias": {
+    "revenue": 11,
+    "expense": 13
+  },
+  "projeto": 4,
+  "receitas": [
+    {
+      "id": 5,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-01-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 1,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.637634024Z",
+      "updated_at": "2026-11-11T23:10:44.637634024Z"
+    },
+    {
+      "id": 6,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "pending",
+      "description": "API Demonstracao parcelada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 2,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.639175963Z",
+      "updated_at": "2026-11-11T23:10:44.639175963Z"
+    },
+    {
+      "id": 7,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.33",
+      "total_amount": "100.01",
+      "due_date": "2028-03-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 3,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.640356551Z",
+      "updated_at": "2026-11-11T23:10:44.640356551Z"
+    }
+  ],
+  "despesas": [
+    {
+      "id": 4,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-01-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 1,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.869804938Z",
+      "updated_at": "2026-11-11T23:10:45.869804938Z"
+    },
+    {
+      "id": 5,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "pending",
+      "description": "API Demonstracao parcelada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 2,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.871176402Z",
+      "updated_at": "2026-11-11T23:10:45.871176402Z"
+    },
+    {
+      "id": 6,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.33",
+      "total_amount": "100.01",
+      "due_date": "2028-03-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 3,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.872276187Z",
+      "updated_at": "2026-11-11T23:10:45.872276187Z"
+    }
+  ],
+  "off": {
+    "username": "audit.api.1111c.off",
+    "email": "audit.api.1111c.off@example.invalid",
+    "cadastro": {
+      "company_id": 11,
+      "user_id": 11,
+      "subscription_id": 11,
+      "status": "pending",
+      "message": "Conta criada com sucesso. Aguarde a ativacao manual da assinatura."
+    },
+    "user": {
+      "id": 11,
+      "name": "Responsavel API off",
+      "username": "audit.api.1111c.off",
+      "email": "audit.api.1111c.off@example.invalid",
+      "is_active": true,
+      "role": "owner",
+      "company": {
+        "id": 11,
+        "name": "Auditoria API off 1111c",
+        "status": "active"
+      },
+      "subscription": {
+        "id": 11,
+        "status": "pending",
+        "plan_id": 1,
+        "plan_code": "starter",
+        "plan_name": "Inicial",
+        "expires_at": null,
+        "access_active": false
+      }
+    }
+  },
+  "final_clientes": [
+    {
+      "id": 7,
+      "company_id": 9,
+      "name": "Cliente API Demonstracao Atualizado",
+      "company_name": "Empresa Sintetica API",
+      "document": "52998224725",
+      "email": "cliente.api@example.invalid",
+      "phone": "11998765432",
+      "address": "Rua API",
+      "notes": "Fixture persistida",
+      "is_active": true,
+      "created_at": "2026-11-11T23:10:42.921208Z",
+      "updated_at": "2026-11-11T23:10:43.24389Z"
+    }
+  ],
+  "final_projetos": [
+    {
+      "id": 4,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "client_company_name": "Empresa Sintetica API",
+      "name": "Projeto API Demonstracao Atualizado",
+      "expected_revenue": "1000.50",
+      "expected_cost": "400.20",
+      "status": "active",
+      "description": "Fixture persistida",
+      "created_at": "2026-11-11T23:10:43.138758Z",
+      "updated_at": "2026-11-11T23:10:43.51236Z"
+    }
+  ],
+  "final_categorias": [
+    {
+      "id": 13,
+      "company_id": 9,
+      "name": "Categoria API expense",
+      "type": "expense",
+      "is_active": true,
+      "transaction_count": 3,
+      "total_amount": "100.01",
+      "created_at": "2026-11-11T23:10:43.083697Z",
+      "updated_at": "2026-11-11T23:10:46.773535Z"
+    },
+    {
+      "id": 11,
+      "company_id": 9,
+      "name": "Categoria API revenue Atualizada",
+      "type": "revenue",
+      "is_active": true,
+      "transaction_count": 3,
+      "total_amount": "100.01",
+      "created_at": "2026-11-11T23:10:42.990623Z",
+      "updated_at": "2026-11-11T23:10:45.642277Z"
+    }
+  ],
+  "final_receitas": [
+    {
+      "id": 5,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "received",
+      "description": "API parcela editada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 1,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.637634Z",
+      "updated_at": "2026-11-11T23:10:44.755501Z"
+    },
+    {
+      "id": 6,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "pending",
+      "description": "API Demonstracao parcelada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 2,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.639176Z",
+      "updated_at": "2026-11-11T23:10:44.639176Z"
+    },
+    {
+      "id": 7,
+      "company_id": 9,
+      "client_id": 7,
+      "client_name": "Cliente API Demonstracao Atualizado",
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 11,
+      "category_name": "Categoria API revenue Atualizada",
+      "amount": "33.33",
+      "total_amount": "100.01",
+      "due_date": "2028-03-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada receitas",
+      "installment_group_id": "27fc8bb7-eaae-4d88-98f8-02dc1b1b266b",
+      "installment_number": 3,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:44.640357Z",
+      "updated_at": "2026-11-11T23:10:44.640357Z"
+    }
+  ],
+  "final_despesas": [
+    {
+      "id": 4,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "paid",
+      "description": "API parcela editada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 1,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.869805Z",
+      "updated_at": "2026-11-11T23:10:45.944792Z"
+    },
+    {
+      "id": 5,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.34",
+      "total_amount": "100.01",
+      "due_date": "2028-02-29",
+      "status": "pending",
+      "description": "API Demonstracao parcelada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 2,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.871176Z",
+      "updated_at": "2026-11-11T23:10:45.871176Z"
+    },
+    {
+      "id": 6,
+      "company_id": 9,
+      "project_id": 4,
+      "project_name": "Projeto API Demonstracao Atualizado",
+      "category_id": 13,
+      "category_name": "Categoria API expense",
+      "amount": "33.33",
+      "total_amount": "100.01",
+      "due_date": "2028-03-31",
+      "status": "pending",
+      "description": "API Demonstracao parcelada despesas",
+      "installment_group_id": "46cc98d7-dc4e-4d6b-a92c-28602db54b3c",
+      "installment_number": 3,
+      "installment_count": 3,
+      "created_at": "2026-11-11T23:10:45.872276Z",
+      "updated_at": "2026-11-11T23:10:45.872276Z"
+    }
+  ],
+  "execucao_parcial": {
+    "username": "audit.api.1111b",
+    "user": {
+      "id": 5,
+      "name": "Responsavel API main",
+      "username": "audit.api.1111b",
+      "email": "audit.api.1111b@example.invalid",
+      "is_active": true,
+      "role": "owner",
+      "company": {
+        "id": 5,
+        "name": "Auditoria API Demonstracao",
+        "status": "active"
+      },
+      "subscription": {
+        "id": 5,
+        "status": "pending",
+        "plan_id": 1,
+        "plan_code": "starter",
+        "plan_name": "Inicial",
+        "expires_at": null,
+        "access_active": false
+      }
+    },
+    "clientes": [
+      {
+        "id": 3,
+        "company_id": 5,
+        "name": "Cliente API Demonstracao",
+        "company_name": "Empresa Sintetica API",
+        "document": "52998224725",
+        "email": "cliente.api@example.invalid",
+        "phone": "11998765432",
+        "address": "Rua API",
+        "notes": "Fixture persistida",
+        "is_active": true,
+        "created_at": "2026-11-11T23:09:50.283749Z",
+        "updated_at": "2026-11-11T23:09:50.283749Z"
+      }
+    ],
+    "projetos": [],
+    "categorias": [
+      {
+        "id": 9,
+        "company_id": 5,
+        "name": "Categoria API expense",
+        "type": "expense",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:10.772347Z",
+        "updated_at": "2026-11-11T23:10:10.772347Z"
+      },
+      {
+        "id": 3,
+        "company_id": 5,
+        "name": "Categoria API revenue",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 0,
+        "total_amount": "0",
+        "created_at": "2026-11-11T23:10:00.515263Z",
+        "updated_at": "2026-11-11T23:10:00.515263Z"
+      }
+    ],
+    "receitas": [],
+    "despesas": [],
+    "empresas/atual": {
+      "id": 5,
+      "created_at": "2026-11-11T23:08:25.778832Z",
+      "updated_at": "2026-11-11T23:08:56.999368Z",
+      "name": "Auditoria API Demonstracao",
+      "status": "active",
+      "cnpj": "11222333000181",
+      "email": "audit.api.company@example.invalid",
+      "phone": "11998765432",
+      "address": "Rua Sintetica 111, Laboratorio",
+      "website": "https://example.invalid",
+      "timezone": "America/Sao_Paulo"
+    }
+  }
+}

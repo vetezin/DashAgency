@@ -1,0 +1,13 @@
+.env
+.env.*
+.idea/
+.m2/
+.git/
+target/
+legacy/
+app/
+tests/
+alembic/
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,955 @@
+{
+  "summary": {
+    "PASS": 26,
+    "FAIL": 2
+  },
+  "results": [
+    {
+      "id": "SEG-001",
+      "case": "Reteste normalizado SEG-162",
+      "method": "GET",
+      "path": "/api/clients/6",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 6,
+        "company_id": 8,
+        "name": "Audit Seg Cliente b",
+        "company_name": "Audit Seg Sintetica",
+        "document": "11144477735",
+        "email": "audit.seg.b.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.569916Z",
+        "updated_at": "2026-11-11T23:10:10.569916Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-002",
+      "case": "Reteste normalizado SEG-168",
+      "method": "GET",
+      "path": "/api/projects/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto b",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.606416Z",
+        "updated_at": "2026-11-11T23:10:10.606416Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-003",
+      "case": "Reteste normalizado SEG-174",
+      "method": "GET",
+      "path": "/api/categories/7",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "company_id": 8,
+        "name": "Audit Seg revenue b",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 1,
+        "total_amount": "10.00",
+        "created_at": "2026-11-11T23:10:10.579303Z",
+        "updated_at": "2026-11-11T23:10:10.579303Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-004",
+      "case": "Reteste normalizado SEG-180",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.61966Z",
+        "updated_at": "2026-11-11T23:10:10.61966Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-005",
+      "case": "Reteste normalizado SEG-186",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633935Z",
+        "updated_at": "2026-11-11T23:10:10.633935Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-006",
+      "case": "Reteste normalizado SEG-207",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.514664Z",
+        "updated_at": "2026-11-11T23:10:10.514664Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-007",
+      "case": "Reteste normalizado SEG-208",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588Z",
+        "updated_at": "2026-11-11T23:10:10.540588Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-008",
+      "case": "Reteste normalizado SEG-214",
+      "method": "GET",
+      "path": "/api/clients/5",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg Cliente a",
+        "company_name": "Audit Seg Sintetica",
+        "document": "52998224725",
+        "email": "audit.seg.a.201009@example.invalid",
+        "phone": "11999990000",
+        "address": null,
+        "notes": "<b data-audit-seg=\"inofensivo\">MARCADOR</b>",
+        "is_active": true,
+        "created_at": "2026-11-11T23:10:10.456661Z",
+        "updated_at": "2026-11-11T23:10:10.456661Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-009",
+      "case": "Reteste normalizado SEG-220",
+      "method": "GET",
+      "path": "/api/projects/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "client_company_name": "Audit Seg Sintetica",
+        "name": "Audit Seg Projeto a",
+        "expected_revenue": "100.00",
+        "expected_cost": "10.00",
+        "status": "active",
+        "description": "Audit seguranca local",
+        "created_at": "2026-11-11T23:10:10.501888Z",
+        "updated_at": "2026-11-11T23:10:10.501888Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-010",
+      "case": "Reteste normalizado SEG-226",
+      "method": "GET",
+      "path": "/api/categories/5",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 5,
+        "company_id": 7,
+        "name": "Audit Seg revenue a",
+        "type": "revenue",
+        "is_active": true,
+        "transaction_count": 1,
+        "total_amount": "10.00",
+        "created_at": "2026-11-11T23:10:10.476862Z",
+        "updated_at": "2026-11-11T23:10:10.476862Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-011",
+      "case": "Reteste normalizado SEG-232",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.514664Z",
+        "updated_at": "2026-11-11T23:10:10.514664Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-012",
+      "case": "Reteste normalizado SEG-238",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588Z",
+        "updated_at": "2026-11-11T23:10:10.540588Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-013",
+      "case": "Reteste normalizado SEG-259",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.61966Z",
+        "updated_at": "2026-11-11T23:10:10.61966Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-014",
+      "case": "Reteste normalizado SEG-260",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633935Z",
+        "updated_at": "2026-11-11T23:10:10.633935Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Comparacao original falhou por fracao de segundo serializada e totais derivados de categoria; nao por alteracao de negocio."
+    },
+    {
+      "id": "SEG-015",
+      "case": "ID estrangeiro com relacoes proprias arevenues",
+      "method": "PUT",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-016",
+      "case": "Lancamento estrangeiro sem alteracao arevenues",
+      "method": "GET",
+      "path": "/api/revenues/4",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 4,
+        "company_id": 8,
+        "client_id": 6,
+        "client_name": "Audit Seg Cliente b",
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 7,
+        "category_name": "Audit Seg revenue b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues b",
+        "installment_group_id": "a18ae757-bf75-493c-baec-c0fb5ac835d5",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.61966Z",
+        "updated_at": "2026-11-11T23:10:10.61966Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-017",
+      "case": "ID estrangeiro com relacoes proprias aexpenses",
+      "method": "PUT",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-018",
+      "case": "Lancamento estrangeiro sem alteracao aexpenses",
+      "method": "GET",
+      "path": "/api/expenses/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 8,
+        "project_id": 3,
+        "project_name": "Audit Seg Projeto b",
+        "category_id": 8,
+        "category_name": "Audit Seg expense b",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses b",
+        "installment_group_id": "758f3dd5-b699-4f19-8496-7330f48ad773",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.633935Z",
+        "updated_at": "2026-11-11T23:10:10.633935Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-019",
+      "case": "Empresa estrangeira por query ignorada a",
+      "method": "GET",
+      "path": "/api/companies/me?company_id=8",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "created_at": "2026-11-11T23:10:09.097771Z",
+        "updated_at": "2026-11-11T23:10:09.097771Z",
+        "name": "Audit Seguranca A 201009",
+        "status": "active",
+        "cnpj": null,
+        "email": null,
+        "phone": null,
+        "address": null,
+        "website": null,
+        "timezone": "America/Sao_Paulo"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-020",
+      "case": "Painel isolado sintetico a",
+      "method": "GET",
+      "path": "/api/dashboard/overview",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "month": "2026-05",
+        "revenue_total": "25000",
+        "expense_total": "8700",
+        "profit_total": "16300",
+        "profit_margin": "65.20",
+        "revenues_by_client": [
+          {
+            "client_name": "Cliente Alpha",
+            "revenue_total": "12000"
+          },
+          {
+            "client_name": "Cliente Beta",
+            "revenue_total": "8000"
+          },
+          {
+            "client_name": "Cliente Gama",
+            "revenue_total": "5000"
+          }
+        ],
+        "expenses_by_category": [
+          {
+            "category_name": "Tráfego pago",
+            "expense_total": "3500"
+          },
+          {
+            "category_name": "Ferramentas",
+            "expense_total": "2200"
+          },
+          {
+            "category_name": "Freelancer",
+            "expense_total": "3000"
+          }
+        ],
+        "profits_by_project": [
+          {
+            "project_name": "Campanha Inverno",
+            "profit_total": "6000"
+          },
+          {
+            "project_name": "Lançamento X",
+            "profit_total": "4500"
+          }
+        ],
+        "comparison": {
+          "current_month": "2026-05",
+          "previous_month": "2026-04",
+          "current_revenue": "25000",
+          "previous_revenue": "21800"
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Fixtures pending nao contabilizam como realizadas; ver limites no relatorio."
+    },
+    {
+      "id": "SEG-021",
+      "case": "ID estrangeiro com relacoes proprias brevenues",
+      "method": "PUT",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Receita nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-022",
+      "case": "Lancamento estrangeiro sem alteracao brevenues",
+      "method": "GET",
+      "path": "/api/revenues/3",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 3,
+        "company_id": 7,
+        "client_id": 5,
+        "client_name": "Audit Seg Cliente a",
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 5,
+        "category_name": "Audit Seg revenue a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg revenues a",
+        "installment_group_id": "6430030c-414a-4bd5-a396-2694d17daa57",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.514664Z",
+        "updated_at": "2026-11-11T23:10:10.514664Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-023",
+      "case": "ID estrangeiro com relacoes proprias bexpenses",
+      "method": "PUT",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        404
+      ],
+      "observed_status": 404,
+      "result": "PASS",
+      "response": {
+        "detail": "Despesa nao encontrada."
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-024",
+      "case": "Lancamento estrangeiro sem alteracao bexpenses",
+      "method": "GET",
+      "path": "/api/expenses/2",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 2,
+        "company_id": 7,
+        "project_id": 2,
+        "project_name": "Audit Seg Projeto a",
+        "category_id": 6,
+        "category_name": "Audit Seg expense a",
+        "amount": "10.00",
+        "total_amount": "10.00",
+        "due_date": "2026-11-20",
+        "status": "pending",
+        "description": "Audit Seg expenses a",
+        "installment_group_id": "8eb68560-d5cd-48ff-bb8f-258f97566ade",
+        "installment_number": 1,
+        "installment_count": 1,
+        "created_at": "2026-11-11T23:10:10.540588Z",
+        "updated_at": "2026-11-11T23:10:10.540588Z"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-025",
+      "case": "Empresa estrangeira por query ignorada b",
+      "method": "GET",
+      "path": "/api/companies/me?company_id=7",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 8,
+        "created_at": "2026-11-11T23:10:09.260829Z",
+        "updated_at": "2026-11-11T23:10:09.260829Z",
+        "name": "Audit Seguranca B 201009",
+        "status": "active",
+        "cnpj": null,
+        "email": null,
+        "phone": null,
+        "address": null,
+        "website": null,
+        "timezone": "America/Sao_Paulo"
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-026",
+      "case": "Painel isolado sintetico b",
+      "method": "GET",
+      "path": "/api/dashboard/overview",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "FAIL",
+      "response": {
+        "month": "2026-05",
+        "revenue_total": "25000",
+        "expense_total": "8700",
+        "profit_total": "16300",
+        "profit_margin": "65.20",
+        "revenues_by_client": [
+          {
+            "client_name": "Cliente Alpha",
+            "revenue_total": "12000"
+          },
+          {
+            "client_name": "Cliente Beta",
+            "revenue_total": "8000"
+          },
+          {
+            "client_name": "Cliente Gama",
+            "revenue_total": "5000"
+          }
+        ],
+        "expenses_by_category": [
+          {
+            "category_name": "Tráfego pago",
+            "expense_total": "3500"
+          },
+          {
+            "category_name": "Ferramentas",
+            "expense_total": "2200"
+          },
+          {
+            "category_name": "Freelancer",
+            "expense_total": "3000"
+          }
+        ],
+        "profits_by_project": [
+          {
+            "project_name": "Campanha Inverno",
+            "profit_total": "6000"
+          },
+          {
+            "project_name": "Lançamento X",
+            "profit_total": "4500"
+          }
+        ],
+        "comparison": {
+          "current_month": "2026-05",
+          "previous_month": "2026-04",
+          "current_revenue": "25000",
+          "previous_revenue": "21800"
+        }
+      },
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Type": "application/json"
+      },
+      "note": "Fixtures pending nao contabilizam como realizadas; ver limites no relatorio."
+    },
+    {
+      "id": "SEG-027",
+      "case": "Proxy nega sem token",
+      "method": "GET",
+      "path": "/backend-api/api/auth/me",
+      "expected_status": [
+        401
+      ],
+      "observed_status": 401,
+      "result": "PASS",
+      "response": {
+        "detail": "Token ausente, invalido ou expirado."
+      },
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-type": "application/json"
+      },
+      "note": ""
+    },
+    {
+      "id": "SEG-028",
+      "case": "Proxy permite token owner",
+      "method": "GET",
+      "path": "/backend-api/api/auth/me",
+      "expected_status": [
+        200
+      ],
+      "observed_status": 200,
+      "result": "PASS",
+      "response": {
+        "id": 7,
+        "name": "Audit Seguranca A",
+        "username": "audit.seg.a.201009",
+        "email": "audit.seg.a.201009@example.invalid",
+        "is_active": true,
+        "role": "owner",
+        "company": {
+          "id": 7,
+          "name": "Audit Seguranca A 201009",
+          "status": "active"
+        },
+        "subscription": {
+          "id": 7,
+          "status": "pending",
+          "plan_id": 1,
+          "plan_code": "starter",
+          "plan_name": "Inicial",
+          "expires_at": null,
+          "access_active": false
+        }
+      },
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-type": "application/json"
+      },
+      "note": ""
+    }
+  ]
+}
