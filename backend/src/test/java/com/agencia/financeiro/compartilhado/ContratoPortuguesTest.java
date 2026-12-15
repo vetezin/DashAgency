@@ -51,10 +51,16 @@ class ContratoPortuguesTest {
         assertThat(legado).isEqualTo(entrada);
     }
 
-    @Test void errosESaudeNaoExpoemCamposIngleses() {
+    @Test void errosMantemEnvelopePadraoECompatibilidadeComFrontend() {
+        var request = new org.springframework.mock.web.MockHttpServletRequest();
+        request.setRequestURI("/api/teste");
         var resposta = new com.agencia.financeiro.compartilhado.exception.TratadorExcecoesApi()
-            .tratarEntradaInvalida(new IllegalArgumentException());
-        assertThat(resposta.getBody()).containsKey("detalhe").doesNotContainKey("detail");
+            .tratarEntradaInvalida(new IllegalArgumentException(), request);
+        assertThat(resposta.getBody())
+            .containsKeys("timestamp", "status", "error", "message", "path", "detalhe")
+            .doesNotContainKeys("codigo", "detail");
+        assertThat(resposta.getBody().get("detalhe")).isEqualTo(resposta.getBody().get("message"));
+        assertThat(resposta.getBody().get("path")).isEqualTo("/api/teste");
         assertThat(new com.agencia.financeiro.saude.service.SaudeService().obterInicio()).containsKey("mensagem");
     }
 

@@ -1,6 +1,8 @@
 package com.agencia.financeiro.compartilhado.exception;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,63 +25,72 @@ public class TratadorExcecoesApi {
     private static final Logger log = LoggerFactory.getLogger(TratadorExcecoesApi.class);
 
     @ExceptionHandler(ExcecaoApi.class)
-    public ResponseEntity<Map<String, Object>> tratarRegraNegocio(ExcecaoApi excecao) {
-        ResponseEntity.BodyBuilder resposta = ResponseEntity.status(excecao.getStatus());
-        if (excecao.getCodigo() == null) {
-            return resposta.body(Map.of("detalhe", excecao.getMessage()));
+    public ResponseEntity<Map<String, Object>> tratarExcecaoApi(ExcecaoApi excecao, HttpServletRequest request) {
+        var corpo = criarCorpo(excecao.getStatus(), excecao.getMessage(), request.getRequestURI());
+        if (excecao.getCodigo() != null) {
+            corpo.put("codigo", excecao.getCodigo());
         }
-        Map<String, Object> corpo = new LinkedHashMap<>();
-        corpo.put("detalhe", excecao.getMessage());
-        corpo.put("codigo", excecao.getCodigo());
-        return resposta.body(corpo);
+        return ResponseEntity.status(excecao.getStatus()).body(corpo);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> tratarValidacao(MethodArgumentNotValidException excecao) {
-        List<Map<String, Object>> detalhes = excecao.getBindingResult().getFieldErrors().stream()
+    public ResponseEntity<Map<String, Object>> tratarMethodArgumentNotValid(MethodArgumentNotValidException excecao, HttpServletRequest request) {
+        var corpo = criarCorpo(HttpStatus.UNPROCESSABLE_ENTITY,
+                "Dados invalidos. Confira os campos informados.", request.getRequestURI());
+        corpo.put("detalhe", excecao.getBindingResult().getFieldErrors().stream()
                 .map(campo -> Map.<String, Object>of(
                         "localizacao", List.of("corpo", campo.getField().replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase()),
                         "mensagem", "Valor invalido para este campo."))
-                .toList();
-        return ResponseEntity.unprocessableEntity().body(Map.of("detalhe", detalhes));
+                .toList());
+        return ResponseEntity.unprocessableEntity().body(corpo);
     }
 
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
             HandlerMethodValidationException.class, ConstraintViolationException.class, IllegalArgumentException.class})
-    public ResponseEntity<Map<String, Object>> tratarEntradaInvalida(Exception excecao) {
+    public ResponseEntity<Map<String, Object>> tratarEntradaInvalida(Exception excecao, HttpServletRequest request) {
         Throwable causa = excecao;
         while (causa != null) {
             if (causa instanceof ExcecaoApi excecaoApi) {
-                return tratarRegraNegocio(excecaoApi);
+                return tratarExcecaoApi(excecaoApi, request);
             }
             causa = causa.getCause();
         }
-        return responderErro(HttpStatus.UNPROCESSABLE_ENTITY, "Dados invalidos. Confira os campos informados.");
+        return criarResposta(HttpStatus.UNPROCESSABLE_ENTITY, "Dados invalidos. Confira os campos informados.", request.getRequestURI());
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, Object>> tratarIntegridade(DataIntegrityViolationException excecao) {
-        return responderErro(HttpStatus.CONFLICT, "Operacao em conflito com registros existentes ou vinculados.");
+    public ResponseEntity<Map<String, Object>> tratarDataIntegrityViolation(DataIntegrityViolationException excecao, HttpServletRequest request) {
+        return criarResposta(HttpStatus.CONFLICT, "Operacao em conflito com registros existentes ou vinculados.", request.getRequestURI());
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<Map<String, Object>> tratarAcessoNegado(AccessDeniedException excecao) {
-        return responderErro(HttpStatus.FORBIDDEN, "Voce nao possui permissao para esta operacao.");
+    public ResponseEntity<Map<String, Object>> tratarAccessDenied(AccessDeniedException excecao, HttpServletRequest request) {
+        return criarResposta(HttpStatus.FORBIDDEN, "Voce nao possui permissao para esta operacao.", request.getRequestURI());
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, Object>> tratarErroInesperado(Exception excecao) {
+    public ResponseEntity<Map<String, Object>> tratarErroInesperado(Exception excecao, HttpServletRequest request) {
         if (excecao instanceof ErrorResponse resposta) {
-            String detalhe = resposta.getBody().getDetail();
-            return ResponseEntity.status(resposta.getStatusCode()).headers(resposta.getHeaders())
-                    .body(Map.of("detalhe", "Requisicao invalida."));
+            HttpStatus status = HttpStatus.valueOf(resposta.getStatusCode().value());
+            return ResponseEntity.status(status).headers(resposta.getHeaders())
+                    .body(criarCorpo(status, "Requisicao invalida.", request.getRequestURI()));
         }
-        // Registra somente o tipo da exceção para evitar expor dados da requisição.
         log.error("Falha inesperada ao processar a requisicao. Tipo {}", excecao.getClass().getName());
-        return responderErro(HttpStatus.INTERNAL_SERVER_ERROR, "Nao foi possivel concluir a operacao.");
+        return criarResposta(HttpStatus.INTERNAL_SERVER_ERROR, "Nao foi possivel concluir a operacao.", request.getRequestURI());
     }
 
-    private ResponseEntity<Map<String, Object>> responderErro(HttpStatus status, Object detalhe) {
-        return ResponseEntity.status(status).body(Map.of("detalhe", detalhe));
+    private ResponseEntity<Map<String, Object>> criarResposta(HttpStatus status, String message, String path) {
+        return ResponseEntity.status(status).body(criarCorpo(status, message, path));
+    }
+
+    private Map<String, Object> criarCorpo(HttpStatus status, String message, String path) {
+        Map<String, Object> corpo = new LinkedHashMap<>();
+        corpo.put("timestamp", Instant.now().toString());
+        corpo.put("status", status.value());
+        corpo.put("error", status.getReasonPhrase());
+        corpo.put("message", message);
+        corpo.put("path", path);
+        corpo.put("detalhe", message);
+        return corpo;
     }
 }

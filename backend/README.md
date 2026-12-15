@@ -1,6 +1,6 @@
 # Backend Java
 
-API financeira em Java 21 com Spring Boot, Spring Data JPA, Spring Security e PostgreSQL. Os contratos seguem os caminhos `/api/...`, nomes JSON em `snake_case`, respostas monetárias como strings e erros no campo `detail` usados pelo frontend atual.
+API financeira em Java 21 com Spring Boot, Spring Data JPA, Spring Security e PostgreSQL. Os contratos seguem os caminhos `/api/...`, nomes JSON em `snake_case` e respostas monetárias como strings. O tratador global de erros devolve `timestamp`, `status`, `error`, `message` e `path`; mantém `detalhe` para os clientes atuais (texto ou lista de erros de campo), além de `codigo` quando definido pela regra de negócio.
 
 A organização é por funcionalidade. Cada módulo concentra suas camadas `controller`, `service`, `dao`, `dto`, `model` e `enums`, conforme os componentes que utiliza. Os DTOs de entrada e saída ficam juntos em `dto/`. Classes, métodos e variáveis da aplicação usam nomes em português, com métodos e variáveis em camelCase. Lombok gera os acessores simples das entidades e dos DTOs mutáveis.
 
@@ -82,7 +82,7 @@ O OpenAPI lista os caminhos em português. Os caminhos e parâmetros antigos con
 
 Única fonte canônica: `src/main/resources/migration/V01_CRIA_ESTRUTURA_INICIAL.sql`, derivada do antigo `schema.sql` sem mudar domínio, com histórico SQL e transação explícita. Aplicação assistida com `psql -v ON_ERROR_STOP=1`, ou console IntelliJ na mesma transação, **antes** de iniciar backend em banco vazio. V01 exige schema public sem tabelas; não é reaplicável, conversão de legado ou baseline de banco existente. Consulte [procedimento de banco](../docker/banco/README.md) e comandos em [Docker](../docker/README.md).
 
-`spring.sql.init.mode=never`; Hibernate mantém `ddl-auto=validate`. Não há Flyway, executor próprio ou migrations no startup/restart. Evoluções reais usam nomes `V02_DESCRICAO.sql` com um underscore e registro de versão na mesma transação; nenhuma versão futura criada antecipadamente.
+`spring.sql.init.mode=never`; Hibernate mantém `ddl-auto=validate`. Não há Flyway, executor próprio ou migrations no startup/restart. Evoluções reais usam nomes `V02_DESCRICAO.sql` com um underscore e registro de versão na mesma transação; nenhuma versão futura criada antecipadamente. A V10 adiciona `projetos.valor_negociado` para guardar o valor negociado na conversão de orçamento; registros históricos permanecem sem valor até haver uma fonte confiável para recuperá-lo. Aplique a V10 após a V09, com backup e preflight, antes de iniciar esta versão sobre um banco persistente.
 
 SQLs V1–V10 preservados em `legacy/sql-migrations/`, verificador em `legacy/scripts/verify-migrations.ps1`. A sequência histórica mantém tabelas inglesas e não equivale ao esquema atual português. Não misturar com V01. Bases existentes exigem inventário, backup e decisão de compatibilidade/baseline separada.
 

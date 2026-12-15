@@ -210,6 +210,24 @@ export default function DetalhesProjetoPage() {
     }
   }
 
+  const handleExcluirColuna = async () => {
+    if (!colunaExcluir || colunaExcluir.essencial || busy) return
+    setBusy(true)
+    try {
+      await excluirColunaKanban(colunaExcluir.id)
+      setColunaExcluir(null)
+      await Promise.all([
+        listarColunasKanban().then(setColunas),
+        recarregarProjetoEItens(),
+      ])
+      setFeedback(null)
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : 'Erro ao excluir coluna.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const handleExportCSV = () => {
     const header = ['Descrição', 'Valor Unit.', 'Coluna', 'Quantidade', 'Subtotal']
     const rows = servicosItem.map(s => [
@@ -402,7 +420,7 @@ export default function DetalhesProjetoPage() {
 
         {/* Modal: Gerenciar Colunas Kanban */}
         <Modal
-          isOpen={modalColunas}
+          isOpen={modalColunas && !colunaExcluir}
           onClose={() => { if (!busy) setModalColunas(false) }}
           title="Gerenciar Colunas do Kanban"
         >

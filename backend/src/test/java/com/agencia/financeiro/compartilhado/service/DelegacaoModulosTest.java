@@ -21,7 +21,9 @@ import com.agencia.financeiro.empresa.service.EmpresaService;
 import com.agencia.financeiro.plano.dao.PlanoRepository;
 import com.agencia.financeiro.plano.model.Plano;
 import com.agencia.financeiro.plano.service.PlanoService;
+import com.agencia.financeiro.projeto.dao.ColunaKanbanRepository;
 import com.agencia.financeiro.projeto.dao.ProjetoRepository;
+import com.agencia.financeiro.servico.dao.ServicoRepository;
 import com.agencia.financeiro.projeto.service.ProjetoService;
 import com.agencia.financeiro.receita.dao.ReceitaRepository;
 import com.agencia.financeiro.receita.service.ReceitaConsultaService;
@@ -141,6 +143,8 @@ class DelegacaoModulosTest {
                     () -> mock(ClienteRepository.class));
             contexto.registerBean(ProjetoRepository.class,
                     () -> mock(ProjetoRepository.class));
+            contexto.registerBean(ColunaKanbanRepository.class, () -> mock(ColunaKanbanRepository.class));
+            contexto.registerBean(ServicoRepository.class, () -> mock(ServicoRepository.class));
             contexto.registerBean(ReceitaRepository.class, () -> receitas);
             contexto.registerBean(com.agencia.financeiro.orcamento.dao.OrcamentoRepository.class,
                     () -> mock(com.agencia.financeiro.orcamento.dao.OrcamentoRepository.class));

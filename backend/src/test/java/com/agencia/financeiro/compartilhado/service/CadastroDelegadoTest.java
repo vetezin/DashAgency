@@ -42,7 +42,7 @@ class CadastroDelegadoTest {
     void cadastroPersistePelosDonosComHashEFlushFinal() {
         when(planos.buscarPrimeiroAtivo()).thenReturn(Optional.of(new Plano()));
         when(senhas.encode("senha-segura")).thenReturn("hash");
-        when(empresas.save(any())).thenAnswer(invocacao -> {
+        when(empresas.saveAndFlush(any())).thenAnswer(invocacao -> {
             Empresa empresa = invocacao.getArgument(0);
             empresa.setId(10L);
             return empresa;
@@ -67,7 +67,7 @@ class CadastroDelegadoTest {
         assertThat(captor.getValue().getHashSenha()).isEqualTo("hash");
         assertThat(captor.getValue().getEmpresa().getNome()).isEqualTo("Agencia");
         var ordem = inOrder(empresas, usuarios, assinaturas);
-        ordem.verify(empresas).save(any());
+        ordem.verify(empresas).saveAndFlush(any());
         ordem.verify(usuarios).save(any());
         ordem.verify(assinaturas).saveAndFlush(any());
     }
